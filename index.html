@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frenos | Free No-Signup Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfd; }
+        .tool-card:hover { transform: translateY(-2px); transition: all 0.3s ease; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #suggestionBox { z-index: 50; }
+        .text-medium { font-size: 1.05rem; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col">
+        <header class="text-center mb-10 md:mb-16">
+            <div class="text-black font-bold text-xl md:text-2xl tracking-tight mb-4 uppercase">Frenos</div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl text-gray-800 tracking-tight max-w-2xl mx-auto leading-tight">
+                <span class="gradient-text font-light block mb-1">Free & No Signup Required</span>
+                <span class="font-semibold text-gray-900">Tools Search</span>
+            </h1>
+        </header>
+
+        <div class="mb-10 flex flex-col gap-4">
+            <div class="relative w-full max-w-2xl mx-auto">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchBar" 
+                        autocomplete="off"
+                        placeholder="Search tools..." 
+                        class="w-full py-4 pl-12 pr-4 rounded-2xl border border-gray-200 bg-white shadow-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition-all text-gray-700 text-medium"
+                    >
+                </div>
+                <div id="suggestionBox" class="hidden absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl overflow-hidden">
+                    <div id="suggestionList" class="flex flex-col"></div>
+                </div>
+            </div>
+            
+            <div id="tagScrollContainer" class="overflow-x-auto scrollbar-hide -mx-4 px-4 scroll-smooth">
+                <div id="tagFilters" class="flex flex-nowrap md:justify-center gap-2 pb-2 min-w-max md:min-w-0"></div>
+            </div>
+        </div>
+
+        <!-- Bookmarks Segment -->
+        <section id="bookmarksSection" class="hidden mb-16">
+            <div class="mb-6">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Bookmarked Tools</h2>
+            </div>
+            <div id="bookmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="flex justify-center mt-8">
+                <button id="toggleBookmarks" onclick="toggleExpand('bookmarks')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
+            </div>
+        </section>
+
+        <!-- Most Used Tools Segment -->
+        <section id="mostUsedSection" class="hidden mb-16">
+            <div class="mb-6">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Most Used Tools</h2>
+                <div id="mostUsedSub" class="text-xs text-blue-500 font-semibold mt-1"></div>
+            </div>
+            <div id="mostUsedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="flex justify-center mt-8">
+                <button id="toggleMostUsed" onclick="toggleExpand('mostUsed')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
+            </div>
+        </section>
+
+        <!-- Top Tools Segment -->
+        <section id="topToolsSection" class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Top Tools</h2>
+            </div>
+            <div id="topToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="flex justify-center mt-8">
+                <button id="toggleTopTools" onclick="toggleExpand('top')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
+            </div>
+        </section>
+
+        <!-- Latest Tools Segment -->
+        <section id="latestToolsSection" class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Latest Tools</h2>
+            </div>
+            <div id="latestToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="flex justify-center mt-8">
+                <button id="toggleLatestTools" onclick="toggleExpand('latest')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
+            </div>
+        </section>
+
+        <div id="noResults" class="hidden text-center py-20">
+            <p class="text-gray-400 text-lg">No tools found.</p>
+            <button onclick="resetFilters()" class="mt-4 text-blue-500 font-medium hover:text-blue-600 transition-colors underline decoration-2 underline-offset-4">Clear filters</button>
+        </div>
+    </div>
+
+    <script>
+        const toolsData = [
+            { id: 1, title: "Excalidraw", short: "Sketching Canvas", description: "Hand-drawn style virtual whiteboard for wireframes and diagrams. Everything is end-to-end encrypted.", tag: "Virtual Whiteboard", url: "https://excalidraw.com", top: true },
+            { id: 2, title: "TinyWow", short: "File Processor", description: "Huge collection of tools for PDF editing, video trimming, and image conversion without accounts.", tag: "All-in-one PDF Utility", url: "https://tinywow.com", top: true },
+            { id: 3, title: "Remove.bg", short: "Background Eraser", description: "AI-powered tool that automatically detects the foreground and removes the background from images.", tag: "AI Image Background Remover", url: "https://remove.bg", top: true },
+            { id: 4, title: "Temp Mail", short: "Inbox Generator", description: "Provides a temporary, disposable email address to protect your primary inbox from spam.", tag: "Disposable Email Service", url: "https://temp-mail.org", top: false },
+            { id: 5, title: "Photopea", short: "Advanced Layer Editor", description: "Web-based alternative to Photoshop that supports PSD, XCF, and Sketch files natively.", tag: "Online Photo Editor", url: "https://photopea.com", top: true },
+            { id: 6, title: "JSON Placeholder", short: "API Mocking", description: "Free online REST API that provides fake data for testing and prototyping front-end applications.", tag: "Fake REST API", url: "https://jsonplaceholder.typicode.com", top: false },
+            { id: 7, title: "12ft Ladder", short: "Article Unblocker", description: "Bypasses paywalls by showing the cached, clean version of news articles and blog posts.", tag: "Paywall Remover", url: "https://12ft.io", top: false },
+            { id: 8, title: "Carbon", short: "Code Visualizer", description: "Generate high-quality, beautiful images of your source code for sharing on social media.", tag: "Code Image Generator", url: "https://carbon.now.sh", top: false },
+            { id: 9, title: "CloudConvert", short: "Format Switcher", description: "Supports conversion between more than 200 different audio, video, document, and image formats.", tag: "Universal File Converter", url: "https://cloudconvert.com", top: true }
+        ];
+
+        let activeTag = localStorage.getItem('frenos_selected_tag') || null;
+        let tagHistory = JSON.parse(localStorage.getItem('frenos_tag_history') || '[]');
+        let toolUsage = JSON.parse(localStorage.getItem('frenos_tool_usage') || '{}');
+        let bookmarkedIds = JSON.parse(localStorage.getItem('frenos_bookmarks') || '[]');
+        
+        const expandedState = { bookmarks: false, mostUsed: false, top: false, latest: false };
+
+        const searchInput = document.getElementById('searchBar');
+        const tagContainer = document.getElementById('tagFilters');
+        const suggestionBox = document.getElementById('suggestionBox');
+        const suggestionList = document.getElementById('suggestionList');
+
+        function init() {
+            renderTags();
+            updateUI();
+            searchInput.addEventListener('input', handleSearch);
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !suggestionBox.contains(e.target)) hideSuggestions();
+            });
+            if (activeTag) {
+                setTimeout(() => {
+                    const el = document.getElementById(`tag-${activeTag.replace(/\s+/g, '-')}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+                }, 150);
+            }
+        }
+
+        function updateUI() {
+            const query = searchInput.value.toLowerCase().trim();
+            const tagText = activeTag ? `(${activeTag})` : "";
+            
+            document.getElementById('mostUsedSub').textContent = tagText;
+
+            const allFilteredTools = [...toolsData]
+                .reverse()
+                .filter(t => matchesFilter(t, query));
+
+            const bookmarkedTools = toolsData.filter(t => bookmarkedIds.includes(t.id) && matchesFilter(t, query));
+
+            const mostUsedTools = Object.keys(toolUsage)
+                .map(title => toolsData.find(t => t.title === title))
+                .filter(tool => tool && matchesFilter(tool, query))
+                .sort((a, b) => toolUsage[b.title] - toolUsage[a.title]);
+
+            let topTools = [];
+            let latestTools = [];
+
+            if (allFilteredTools.length <= 3) {
+                topTools = allFilteredTools;
+                latestTools = [];
+            } else {
+                const preferredTop = allFilteredTools.filter(t => t.top);
+                const others = allFilteredTools.filter(t => !t.top);
+                const combined = [...preferredTop, ...others];
+                
+                // Show at least 3 in top, or more if expanded
+                topTools = combined; 
+                const topIds = combined.slice(0, 3).map(t => t.id);
+                latestTools = allFilteredTools.filter(t => !topIds.includes(t.id));
+            }
+
+            const hasAny = bookmarkedTools.length > 0 || mostUsedTools.length > 0 || topTools.length > 0 || latestTools.length > 0;
+            document.getElementById('noResults').classList.toggle('hidden', hasAny);
+
+            renderSegment('bookmarksSection', 'bookmarksGrid', 'toggleBookmarks', bookmarkedTools, expandedState.bookmarks);
+            renderSegment('mostUsedSection', 'mostUsedGrid', 'toggleMostUsed', mostUsedTools, expandedState.mostUsed);
+            renderSegment('topToolsSection', 'topToolsGrid', 'toggleTopTools', topTools, expandedState.top);
+            renderSegment('latestToolsSection', 'latestToolsGrid', 'toggleLatestTools', latestTools, expandedState.latest);
+        }
+
+        function matchesFilter(tool, query) {
+            const matchesTag = !activeTag || tool.tag === activeTag;
+            const matchesQuery = !query || tool.title.toLowerCase().includes(query) || tool.description.toLowerCase().includes(query) || tool.tag.toLowerCase().includes(query);
+            return matchesTag && matchesQuery;
+        }
+
+        function renderSegment(sectionId, gridId, btnId, tools, isExpanded) {
+            const section = document.getElementById(sectionId);
+            const grid = document.getElementById(gridId);
+            const btn = document.getElementById(btnId);
+            
+            if (tools.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            const limit = isExpanded ? tools.length : 3;
+            grid.innerHTML = tools.slice(0, limit).map(t => createToolCard(t)).join('');
+            
+            // Fix: Button logic for Top Tools is now consistent
+            btn.parentElement.style.display = tools.length > 3 ? 'flex' : 'none';
+            btn.textContent = isExpanded ? "Show Less" : "Show More";
+        }
+
+        function toggleExpand(segment) {
+            expandedState[segment] = !expandedState[segment];
+            updateUI();
+        }
+
+        function handleSearch() {
+            updateSuggestions(searchInput.value.toLowerCase().trim());
+            updateUI();
+        }
+
+        function updateSuggestions(query) {
+            if (!query) return hideSuggestions();
+            const matches = [...new Set(toolsData.map(t => t.tag))].filter(tag => tag.toLowerCase().includes(query));
+            if (matches.length > 0) {
+                suggestionList.innerHTML = matches.map(tag => `
+                    <div onclick="applySuggestion('${tag}')" class="px-4 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer border-b border-gray-50 last:border-0">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <span class="text-sm text-gray-700 font-medium">${tag}</span>
+                    </div>
+                `).join('');
+                suggestionBox.classList.remove('hidden');
+            } else hideSuggestions();
+        }
+
+        function hideSuggestions() { suggestionBox.classList.add('hidden'); }
+        function applySuggestion(tag) { searchInput.value = ''; toggleTag(tag); hideSuggestions(); }
+
+        function renderTags() {
+            const allUniqueTags = [...new Set(toolsData.map(t => t.tag))].sort();
+            const historySet = new Set(tagHistory);
+            const displayTags = [...tagHistory, ...allUniqueTags.filter(t => !historySet.has(t))];
+            tagContainer.innerHTML = displayTags.map(tag => {
+                const isActive = activeTag === tag;
+                const style = isActive ? "bg-blue-600 border-blue-600 text-white shadow-md font-semibold" : "bg-white border-gray-100 text-gray-500 hover:border-gray-300 shadow-sm font-medium";
+                return `<button onclick="toggleTag('${tag}')" id="tag-${tag.replace(/\s+/g, '-')}" class="px-4 py-2 rounded-xl text-sm whitespace-nowrap border transition-all active:scale-95 ${style}">${tag}</button>`;
+            }).join('');
+        }
+
+        function toggleTag(tag) {
+            if (activeTag === tag) {
+                activeTag = null;
+                localStorage.removeItem('frenos_selected_tag');
+            } else {
+                activeTag = tag;
+                localStorage.setItem('frenos_selected_tag', tag);
+                tagHistory = [tag, ...tagHistory.filter(t => t !== tag)].slice(0, 10);
+                localStorage.setItem('frenos_tag_history', JSON.stringify(tagHistory));
+                setTimeout(() => {
+                    const el = document.getElementById(`tag-${tag.replace(/\s+/g, '-')}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+                }, 50);
+            }
+            renderTags();
+            updateUI();
+        }
+
+        function trackToolClick(title) {
+            toolUsage[title] = (toolUsage[title] || 0) + 1;
+            localStorage.setItem('frenos_tool_usage', JSON.stringify(toolUsage));
+            updateUI();
+        }
+
+        function toggleBookmark(e, id) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (bookmarkedIds.includes(id)) {
+                bookmarkedIds = bookmarkedIds.filter(bid => bid !== id);
+            } else {
+                bookmarkedIds.push(id);
+            }
+            localStorage.setItem('frenos_bookmarks', JSON.stringify(bookmarkedIds));
+            updateUI();
+        }
+
+        function createToolCard(tool) {
+            const isBookmarked = bookmarkedIds.includes(tool.id);
+            return `
+                <div class="tool-card bg-white p-5 md:p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col h-full relative">
+                    <button 
+                        onclick="toggleBookmark(event, ${tool.id})" 
+                        class="absolute top-4 right-4 text-gray-400 hover:text-blue-500 transition-colors p-1 z-10"
+                        title="Bookmark Tool"
+                    >
+                        <svg class="w-5 h-5 ${isBookmarked ? 'fill-blue-500 text-blue-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                        </svg>
+                    </button>
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-bold text-gray-800 leading-tight pr-10">${tool.title}</h3>
+                    </div>
+                    <p class="text-blue-500 font-semibold text-[10px] md:text-xs uppercase tracking-wider mb-2">${tool.short}</p>
+                    <p class="text-gray-500 text-sm mb-5 flex-grow leading-relaxed line-clamp-3">${tool.description}</p>
+                    <div class="flex items-center justify-between gap-2 mt-auto pt-4 border-t border-gray-50">
+                        <span class="px-2 py-0.5 bg-gray-50 text-gray-400 text-[10px] font-bold rounded uppercase border border-gray-100 truncate max-w-[110px]">${tool.tag}</span>
+                        <a href="${tool.url}" target="_blank" onclick="trackToolClick('${tool.title}')" class="px-4 py-2 bg-blue-600 text-white text-[11px] font-bold rounded-full hover:bg-blue-700 transition-all shadow-sm active:scale-95 uppercase tracking-wide">Open Tool</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function resetFilters() {
+            searchInput.value = '';
+            activeTag = null;
+            localStorage.removeItem('frenos_selected_tag');
+            hideSuggestions();
+            renderTags();
+            updateUI();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
