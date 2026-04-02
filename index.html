@@ -3,329 +3,777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frenos | Free No-Signup Tools</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Tool Bookmark</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #fcfcfd; }
-        .tool-card:hover { transform: translateY(-2px); transition: all 0.3s ease; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        .gradient-text {
-            background: linear-gradient(to right, #2563eb, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        body {
+            background-color: #f8f9fa;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding-bottom: 5rem;
         }
-        #suggestionBox { z-index: 50; }
-        .text-medium { font-size: 1.05rem; }
+        
+        /* Custom Header Styling (Restored) */
+        .header-section {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 3rem 1rem 2rem 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fixed Top Nav (Hidden until scrolled) */
+        .fixed-top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e9ecef;
+            box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.05);
+            transform: translateY(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fixed-top-nav.visible {
+            transform: translateY(0);
+        }
+        
+        /* Search Bar Main */
+        .search-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+        
+        .search-wrapper .bi-search {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 1.25rem;
+        }
+        
+        .search-input {
+            padding-left: 3.5rem;
+            padding-top: 1rem;
+            padding-bottom: 5px;
+            border-radius: 2rem;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            transition: all 0.2s;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            border-color: #86b7fe;
+            outline: none;
+        }
+
+        /* Nav Search Wrapper */
+        .nav-search-wrapper {
+            position: relative;
+        }
+        
+        .nav-search-wrapper .bi-search {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        .nav-search-input {
+            padding-left: 2.75rem;
+            border-radius: 2rem;
+            border: 1px solid #dee2e6;
+            background-color: #f8f9fa;
+            transition: all 0.2s;
+        }
+        
+        .nav-search-input:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            border-color: #86b7fe;
+            outline: none;
+        }
+
+        /* Horizontal Scrolling Pills */
+        .categories-wrapper {
+            margin-bottom: 1rem;
+        }
+
+        .pills-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            /* Hide scrollbar */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+        
+        .pills-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-pill {
+            flex: 0 0 auto;
+            padding: 0 1.25rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: 1px solid #dee2e6;
+            background-color: #ffffff;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 40px; /* Base button height */
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .category-pill:hover {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        
+        .category-pill.active {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #ffffff;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        /* Scroll Arrows */
+        .scroll-arrow {
+            width: 48px; /* Slightly bigger than pills */
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid #dee2e6;
+            background-color: #ffffff;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            font-size: 1.25rem;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-arrow.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-arrow:hover {
+            background-color: #f8f9fa;
+            color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        /* Tool Cards */
+        .tool-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s;
+        }
+        
+        .tool-card:hover {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+        }
+        
+        .tool-category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .tool-desc {
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .bookmark-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #adb5bd;
+            transition: color 0.2s;
+        }
+        
+        .bookmark-btn:hover, .bookmark-btn.bookmarked {
+            color: #0d6efd;
+        }
+
+        /* Minimalist Show More Button */
+        .show-more-btn {
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background-color: #f0f7ff;
+            border: 1px solid #cfe2ff;
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .empty-state-icon {
+            font-size: 3rem;
+            color: #9ec5fe;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 1.5rem;
+        }
     </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-    <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col">
-        <header class="text-center mb-10 md:mb-16">
-            <div class="text-black font-bold text-xl md:text-2xl tracking-tight mb-4 uppercase">Frenos</div>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl text-gray-800 tracking-tight max-w-2xl mx-auto leading-tight">
-                <span class="gradient-text font-light block mb-1">Free & No Signup Required</span>
-                <span class="font-semibold text-gray-900">Tools Search</span>
-            </h1>
-        </header>
-
-        <div class="mb-10 flex flex-col gap-4">
-            <div class="relative w-full max-w-2xl mx-auto">
-                <div class="relative group">
-                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                    <input 
-                        type="text" 
-                        id="searchBar" 
-                        autocomplete="off"
-                        placeholder="Search tools..." 
-                        class="w-full py-4 pl-12 pr-4 rounded-2xl border border-gray-200 bg-white shadow-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition-all text-gray-700 text-medium"
-                    >
+    <!-- Dynamic Fixed Top Nav (Shows on scroll) -->
+    <nav id="stickyNav" class="fixed-top-nav py-3">
+        <div class="container" style="max-width: 1140px;">
+            
+            <!-- Desktop & Tablet View -->
+            <div class="d-none d-md-flex align-items-center justify-content-between gap-3 w-100">
+                <img src="https://zindvera.github.io/fegopics/media/fegopics-logo.png" alt="Logo" style="height: 40px; width: auto;" onerror="this.style.display='none';">
+                
+                <div class="nav-search-wrapper flex-grow-1 mx-4" style="max-width: 600px;">
+                    <i class="bi bi-search" style="font-size: 1.1rem;"></i>
+                    <input type="text" class="form-control nav-search-input py-2 w-100 search-input-sync fs-6" placeholder="Search for tools...">
                 </div>
-                <div id="suggestionBox" class="hidden absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl overflow-hidden">
-                    <div id="suggestionList" class="flex flex-col"></div>
+
+                <button class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm d-flex align-items-center flex-shrink-0" data-bs-toggle="modal" data-bs-target="#addToolModal">
+                    <i class="bi bi-plus-lg me-2"></i> Add Tool
+                </button>
+            </div>
+            
+            <!-- Mobile View (Logo & Btn inline, Search below) -->
+            <div class="d-flex d-md-none flex-column gap-3 w-100">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <img src="https://zindvera.github.io/fegopics/media/fegopics-logo.png" alt="Logo" style="height: 32px; width: auto;" onerror="this.style.display='none';">
+                    <button class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-medium shadow-sm d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addToolModal">
+                        <i class="bi bi-plus-lg me-1"></i> Add Tool
+                    </button>
+                </div>
+                <div class="nav-search-wrapper w-100">
+                    <i class="bi bi-search" style="font-size: 1rem; top: 50%;"></i>
+                    <input type="text" class="form-control nav-search-input w-100 search-input-sync py-2" placeholder="Search tools...">
                 </div>
             </div>
             
-            <div id="tagScrollContainer" class="overflow-x-auto scrollbar-hide -mx-4 px-4 scroll-smooth">
-                <div id="tagFilters" class="flex flex-nowrap md:justify-center gap-2 pb-2 min-w-max md:min-w-0"></div>
-            </div>
+        </div>
+    </nav>
+
+    <!-- Original Large Header -->
+    <header class="header-section">
+        <div class="container" style="max-width: 1140px;">
+            <img 
+                src="https://zindvera.github.io/fegopics/media/fegopics-logo.png" 
+                alt="Fegopics Logo" 
+                class="brand-logo"
+                onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'fs-2 fw-bold text-primary mb-4\'>FEGOPICS</div>');"
+            >
+            <h1 class="display-6 fw-bolder text-dark mb-2">Tool Bookmark</h1>
+            <p class="text-muted fs-5 mb-0">Discover, save, and access your favorite AI and digital tools instantly.</p>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 1140px;">
+
+        <!-- Main Centered Search Bar -->
+        <div class="search-wrapper">
+            <i class="bi bi-search"></i>
+            <input type="text" class="form-control form-control-lg search-input search-input-sync" placeholder="Search for tools...">
         </div>
 
-        <!-- Bookmarks Segment -->
-        <section id="bookmarksSection" class="hidden mb-16">
-            <div class="mb-6">
-                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Bookmarked Tools</h2>
+        <!-- Horizontal Scrolling Pills with Smart Desktop Arrows -->
+        <div class="categories-wrapper position-relative d-flex align-items-center w-100">
+            <button id="scrollLeftBtn" class="scroll-arrow position-absolute start-0 top-50 translate-middle-y z-1 d-none d-lg-flex" onclick="scrollCategories(-300)" aria-label="Scroll left">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            
+            <div class="pills-container flex-grow-1 px-lg-5" id="categoryPills">
+                <!-- Rendered via JS -->
             </div>
-            <div id="bookmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            <div class="flex justify-center mt-8">
-                <button id="toggleBookmarks" onclick="toggleExpand('bookmarks')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
-            </div>
-        </section>
+            
+            <button id="scrollRightBtn" class="scroll-arrow position-absolute end-0 top-50 translate-middle-y z-1 d-none d-lg-flex" onclick="scrollCategories(300)" aria-label="Scroll right">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
 
-        <!-- Most Used Tools Segment -->
-        <section id="mostUsedSection" class="hidden mb-16">
-            <div class="mb-6">
-                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Most Used Tools</h2>
-                <div id="mostUsedSub" class="text-xs text-blue-500 font-semibold mt-1"></div>
-            </div>
-            <div id="mostUsedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            <div class="flex justify-center mt-8">
-                <button id="toggleMostUsed" onclick="toggleExpand('mostUsed')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
-            </div>
-        </section>
+        <!-- Add Tool Button Below Horizontal Scroll Right Side -->
+        <div id="mainAddToolContainer" class="d-flex justify-content-end mb-4 pe-lg-4">
+            <button class="btn btn-primary btn-sm rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addToolModal">
+                <i class="bi bi-plus-lg me-2"></i> Add Tool
+            </button>
+        </div>
 
-        <!-- Top Tools Segment -->
-        <section id="topToolsSection" class="mb-16">
-            <div class="mb-6">
-                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Top Tools</h2>
-            </div>
-            <div id="topToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            <div class="flex justify-center mt-8">
-                <button id="toggleTopTools" onclick="toggleExpand('top')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
-            </div>
-        </section>
+        <!-- Segments -->
+        <div id="segmentsContainer">
+            <!-- Bookmarked Segment -->
+            <section id="sec-bookmarked" class="mb-5 d-none">
+                <h2 class="section-title">Bookmarked</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="grid-bookmarked"></div>
+                <div class="text-center mt-4 d-none" id="more-bookmarked">
+                    <button class="btn btn-outline-primary rounded-pill px-4 py-2 show-more-btn" data-segment="bookmarked">Show more</button>
+                </div>
+            </section>
 
-        <!-- Latest Tools Segment -->
-        <section id="latestToolsSection" class="mb-16">
-            <div class="mb-6">
-                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Latest Tools</h2>
+            <!-- Empty State for Bookmarked -->
+            <div id="emptyState" class="empty-state d-none">
+                <i class="bi bi-bookmark-star empty-state-icon"></i>
+                <h3 class="fs-4 fw-semibold text-dark mb-2">No tools bookmarked yet</h3>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">
+                    Search for a tool and click the bookmark icon to save it here, or directly add a custom tool link.
+                </p>
+                <button class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addToolModal">
+                    <i class="bi bi-plus-lg me-2"></i> Add Tool
+                </button>
             </div>
-            <div id="latestToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            <div class="flex justify-center mt-8">
-                <button id="toggleLatestTools" onclick="toggleExpand('latest')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">Show More</button>
-            </div>
-        </section>
 
-        <div id="noResults" class="hidden text-center py-20">
-            <p class="text-gray-400 text-lg">No tools found.</p>
-            <button onclick="resetFilters()" class="mt-4 text-blue-500 font-medium hover:text-blue-600 transition-colors underline decoration-2 underline-offset-4">Clear filters</button>
+            <!-- Recently Used Segment -->
+            <section id="sec-recent" class="mb-5 d-none">
+                <h2 class="section-title">Recently Used</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="grid-recent"></div>
+                <div class="text-center mt-4 d-none" id="more-recent">
+                    <button class="btn btn-outline-primary rounded-pill px-4 py-2 show-more-btn" data-segment="recent">Show more</button>
+                </div>
+            </section>
+
+            <!-- Top Tools Segment -->
+            <section id="sec-top" class="mb-5 d-none">
+                <h2 class="section-title">Top Tools</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="grid-top"></div>
+                <div class="text-center mt-4 d-none" id="more-top">
+                    <button class="btn btn-outline-primary rounded-pill px-4 py-2 show-more-btn" data-segment="top">Show more</button>
+                </div>
+            </section>
+
+            <!-- Latest Tools Segment -->
+            <section id="sec-latest" class="mb-5 d-none">
+                <h2 class="section-title">Latest Tools</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="grid-latest"></div>
+                <div class="text-center mt-4 d-none" id="more-latest">
+                    <button class="btn btn-outline-primary rounded-pill px-4 py-2 show-more-btn" data-segment="latest">Show more</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Add Custom Tool Modal -->
+    <div class="modal fade" id="addToolModal" tabindex="-1" aria-labelledby="addToolModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius: 1rem;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="addToolModalLabel">Add Custom Tool</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-3 pb-4">
+                    <form id="addToolForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-dark">Tool Name</label>
+                            <input type="text" id="customToolName" class="form-control" placeholder="e.g. My Secret AI Tool" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-dark">What tool does</label>
+                            <textarea id="customToolDesc" class="form-control" rows="2" placeholder="Brief description of the tool..." required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-medium text-dark">Tool URL</label>
+                            <input type="url" id="customToolUrl" class="form-control" placeholder="https://..." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-medium py-2 rounded-3">Save to Bookmarks</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- Bootstrap JS (bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
-        const toolsData = [
-            { id: 1, title: "Excalidraw", short: "Sketching Canvas", description: "Hand-drawn style virtual whiteboard for wireframes and diagrams. Everything is end-to-end encrypted.", tag: "Virtual Whiteboard", url: "https://excalidraw.com", top: true },
-            { id: 2, title: "TinyWow", short: "File Processor", description: "Huge collection of tools for PDF editing, video trimming, and image conversion without accounts.", tag: "All-in-one PDF Utility", url: "https://tinywow.com", top: true },
-            { id: 3, title: "Remove.bg", short: "Background Eraser", description: "AI-powered tool that automatically detects the foreground and removes the background from images.", tag: "AI Image Background Remover", url: "https://remove.bg", top: true },
-            { id: 4, title: "Temp Mail", short: "Inbox Generator", description: "Provides a temporary, disposable email address to protect your primary inbox from spam.", tag: "Disposable Email Service", url: "https://temp-mail.org", top: false },
-            { id: 5, title: "Photopea", short: "Advanced Layer Editor", description: "Web-based alternative to Photoshop that supports PSD, XCF, and Sketch files natively.", tag: "Online Photo Editor", url: "https://photopea.com", top: true },
-            { id: 6, title: "JSON Placeholder", short: "API Mocking", description: "Free online REST API that provides fake data for testing and prototyping front-end applications.", tag: "Fake REST API", url: "https://jsonplaceholder.typicode.com", top: false },
-            { id: 7, title: "12ft Ladder", short: "Article Unblocker", description: "Bypasses paywalls by showing the cached, clean version of news articles and blog posts.", tag: "Paywall Remover", url: "https://12ft.io", top: false },
-            { id: 8, title: "Carbon", short: "Code Visualizer", description: "Generate high-quality, beautiful images of your source code for sharing on social media.", tag: "Code Image Generator", url: "https://carbon.now.sh", top: false },
-            { id: 9, title: "CloudConvert", short: "Format Switcher", description: "Supports conversion between more than 200 different audio, video, document, and image formats.", tag: "Universal File Converter", url: "https://cloudconvert.com", top: true }
+        // --- MOCK DATA ---
+        const MOCK_TOOLS = [
+            { id: 't1', name: 'Midjourney', category: 'AI Image Generator', url: 'https://midjourney.com', top: true, time: '9:00 AM - 9/10/2025', desc: 'Generate stunning, highly detailed AI art and illustrations from simple text prompts using an advanced deep learning model.' },
+            { id: 't2', name: 'RunwayML', category: 'AI Video Generator', url: 'https://runwayml.com', top: true, time: '10:15 AM - 9/10/2025', desc: 'An innovative platform providing advanced AI video generation and editing tools directly in your browser for creators.' },
+            { id: 't3', name: 'ChatGPT', category: 'Chatbot', url: 'https://chat.openai.com', top: true, time: '8:00 AM - 9/10/2025', desc: 'A powerful conversational AI assistant by OpenAI capable of answering questions, writing code, and brainstorming creative ideas.' },
+            { id: 't4', name: 'Claude', category: 'Chatbot', url: 'https://claude.ai', top: true, time: '11:30 AM - 9/10/2025', desc: 'An advanced, highly capable AI assistant developed by Anthropic, focused on safety, nuanced reasoning, and comprehensive writing.' },
+            { id: 't5', name: 'Stable Diffusion', category: 'AI Image Generator', url: 'https://stability.ai', top: false, time: '1:00 PM - 9/09/2025', desc: 'A popular open-source image generation model that empowers users to create detailed artwork locally or via cloud.' },
+            { id: 't6', name: 'Sora', category: 'AI Video Generator', url: 'https://openai.com/sora', top: true, time: '2:00 PM - 9/09/2025', desc: 'OpenAI\'s groundbreaking text-to-video model capable of generating highly realistic and imaginative video scenes from simple text instructions.' },
+            { id: 't7', name: 'DALL-E 3', category: 'AI Image Generator', url: 'https://openai.com/dall-e-3', top: true, time: '3:00 PM - 9/08/2025', desc: 'Experience high-quality image generation integrated seamlessly with ChatGPT, allowing for precise prompt adherence and breathtaking visuals.' },
+            { id: 't8', name: 'Pika Labs', category: 'AI Video Generator', url: 'https://pika.art', top: false, time: '4:00 PM - 9/08/2025', desc: 'A versatile idea-to-video platform that brings your creativity to life with fast, accessible AI video generation tools.' },
+            { id: 't9', name: 'Leonardo AI', category: 'AI Image Generator', url: 'https://leonardo.ai', top: false, time: '5:00 PM - 9/07/2025', desc: 'An outstanding AI asset generation platform tailored for game developers, artists, and designers seeking professional-grade visuals.' },
+            { id: 't10', name: 'Synthesia', category: 'AI Video Generator', url: 'https://synthesia.io', top: false, time: '6:00 PM - 9/07/2025', desc: 'Create professional videos instantly with realistic AI avatars and voiceovers, perfect for training, marketing, and corporate communications.' },
+            { id: 't11', name: 'Gemini', category: 'Chatbot', url: 'https://gemini.google.com', top: true, time: '7:00 AM - 9/06/2025', desc: 'Google\'s versatile AI assistant that seamlessly integrates with Google Workspace to help you write, plan, learn, and organize.' },
+            { id: 't12', name: 'Krea AI', category: 'AI Image Generator', url: 'https://krea.ai', top: false, time: '8:00 AM - 9/06/2025', desc: 'Experience real-time AI image generation that evolves as you type or draw, providing an incredibly interactive creative workflow.' },
+            { id: 't13', name: 'HeyGen', category: 'AI Video Generator', url: 'https://heygen.com', top: false, time: '9:00 AM - 9/05/2025', desc: 'Produce engaging AI spokesperson videos with cloned voices and lip-syncing for marketing, sales, and educational content creation.' },
+            { id: 't14', name: 'Perplexity', category: 'Search Engine', url: 'https://perplexity.ai', top: true, time: '10:00 AM - 9/05/2025', desc: 'An intelligent, AI-powered search engine that provides direct, cited answers to your questions instead of traditional search links.' },
+            { id: 't15', name: 'Midjourney v6', category: 'AI Image Generator', url: 'https://midjourney.com', top: false, time: '11:00 AM - 9/04/2025', desc: 'The latest, most advanced version of Midjourney, offering unprecedented photorealism, text rendering, and prompt comprehension capabilities.' },
+            { id: 't16', name: 'Ahrefs', category: 'SEO Tool', url: 'https://ahrefs.com', top: false, time: '10:00 AM - 9/03/2025', desc: 'Comprehensive SEO toolset for link building, keyword research, competitor analysis, rank tracking, and site audits.' },
+            { id: 't17', name: 'GitHub Copilot', category: 'Code Assistant', url: 'https://github.com/features/copilot', top: true, time: '9:00 AM - 9/03/2025', desc: 'AI pair programmer that suggests code and entire functions in real-time right from your editor.' },
+            { id: 't18', name: 'Figma', category: 'Design Tool', url: 'https://figma.com', top: true, time: '8:00 AM - 9/03/2025', desc: 'Collaborative interface design tool that enables entire teams to create, test, and ship better designs from start to finish.' },
+            { id: 't19', name: 'Suno AI', category: 'Audio Generator', url: 'https://suno.ai', top: false, time: '7:00 AM - 9/03/2025', desc: 'Create original, full-length songs with vocals and instrumentation from simple text prompts.' },
+            { id: 't20', name: 'Grammarly', category: 'Writing Assistant', url: 'https://grammarly.com', top: true, time: '6:00 AM - 9/03/2025', desc: 'AI writing partner that helps you write clearly, engagingly, and without mistakes in various contexts.' },
+            { id: 't21', name: 'Jasper', category: 'Writing Assistant', url: 'https://jasper.ai', top: false, time: '5:00 AM - 9/03/2025', desc: 'AI copilot tailored for enterprise marketing teams to generate high-quality on-brand content quickly.' },
+            { id: 't22', name: 'ElevenLabs', category: 'Audio Generator', url: 'https://elevenlabs.io', top: true, time: '4:00 AM - 9/03/2025', desc: 'Advanced AI voice generator and text-to-speech platform featuring incredibly realistic and emotive cloned voices.' }
         ];
 
-        let activeTag = localStorage.getItem('frenos_selected_tag') || null;
-        let tagHistory = JSON.parse(localStorage.getItem('frenos_tag_history') || '[]');
-        let toolUsage = JSON.parse(localStorage.getItem('frenos_tool_usage') || '{}');
-        let bookmarkedIds = JSON.parse(localStorage.getItem('frenos_bookmarks') || '[]');
-        
-        const expandedState = { bookmarks: false, mostUsed: false, top: false, latest: false };
+        // --- STATE ---
+        let state = {
+            searchQuery: '',
+            selectedCategory: 'All',
+            bookmarks: JSON.parse(localStorage.getItem('tb_bookmarks') || '[]'),
+            recentlyUsed: JSON.parse(localStorage.getItem('tb_recently_used') || '[]'),
+            customTools: JSON.parse(localStorage.getItem('tb_custom_tools') || '[]'),
+            visibleCounts: {
+                bookmarked: 3,
+                recent: 3,
+                top: 3,
+                latest: 3
+            }
+        };
 
-        const searchInput = document.getElementById('searchBar');
-        const tagContainer = document.getElementById('tagFilters');
-        const suggestionBox = document.getElementById('suggestionBox');
-        const suggestionList = document.getElementById('suggestionList');
+        // --- HELPER FUNCTIONS ---
+        function saveState(key, value) {
+            state[key] = value;
+            localStorage.setItem(`tb_${key}`, JSON.stringify(value));
+        }
 
-        function init() {
-            renderTags();
-            updateUI();
-            searchInput.addEventListener('input', handleSearch);
-            document.addEventListener('click', (e) => {
-                if (!searchInput.contains(e.target) && !suggestionBox.contains(e.target)) hideSuggestions();
+        function getTimestamp(timeStr) {
+            if (!timeStr) return 0;
+            try {
+                const parts = timeStr.split(' - ');
+                if (parts.length === 2) return new Date(`${parts[1]} ${parts[0]}`).getTime();
+                return 0;
+            } catch { return 0; }
+        }
+
+        function getAllTools() {
+            return [...MOCK_TOOLS, ...state.customTools];
+        }
+
+        function filterTools(toolsList) {
+            return toolsList.filter(tool => {
+                const q = state.searchQuery.toLowerCase();
+                const matchesSearch = tool.name.toLowerCase().includes(q) || tool.desc.toLowerCase().includes(q);
+                const matchesCat = state.selectedCategory === 'All' || tool.category === state.selectedCategory;
+                return matchesSearch && matchesCat;
             });
-            if (activeTag) {
-                setTimeout(() => {
-                    const el = document.getElementById(`tag-${activeTag.replace(/\s+/g, '-')}`);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center' });
-                }, 150);
+        }
+
+        function resetPagination() {
+            state.visibleCounts = { bookmarked: 3, recent: 3, top: 3, latest: 3 };
+        }
+
+        // --- SCROLL ARROW & FIXED NAV LOGIC ---
+        function scrollCategories(amount) {
+            const container = document.getElementById('categoryPills');
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        function updateScrollArrows() {
+            const container = document.getElementById('categoryPills');
+            const leftArrow = document.getElementById('scrollLeftBtn');
+            const rightArrow = document.getElementById('scrollRightBtn');
+            
+            if (!container || !leftArrow || !rightArrow) return;
+
+            const isScrollable = container.scrollWidth > container.clientWidth;
+
+            if (isScrollable) {
+                if (container.scrollLeft > 0) {
+                    leftArrow.classList.add('is-active');
+                } else {
+                    leftArrow.classList.remove('is-active');
+                }
+
+                if (Math.ceil(container.scrollLeft + container.clientWidth) >= container.scrollWidth - 2) {
+                    rightArrow.classList.remove('is-active');
+                } else {
+                    rightArrow.classList.add('is-active');
+                }
+            } else {
+                leftArrow.classList.remove('is-active');
+                rightArrow.classList.remove('is-active');
             }
         }
 
-        function updateUI() {
-            const query = searchInput.value.toLowerCase().trim();
-            const tagText = activeTag ? `(${activeTag})` : "";
+        function handleScroll() {
+            const stickyNav = document.getElementById('stickyNav');
+            const mainAddTool = document.getElementById('mainAddToolContainer');
             
-            document.getElementById('mostUsedSub').textContent = tagText;
+            if (mainAddTool && stickyNav) {
+                // Determine if main add tool button scrolled past top of viewport
+                const rect = mainAddTool.getBoundingClientRect();
+                if (rect.bottom < 0) {
+                    stickyNav.classList.add('visible');
+                } else {
+                    stickyNav.classList.remove('visible');
+                }
+            }
+        }
 
-            const allFilteredTools = [...toolsData]
-                .reverse()
-                .filter(t => matchesFilter(t, query));
+        // Attach scroll and resize events
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('categoryPills');
+            if (container) {
+                container.addEventListener('scroll', updateScrollArrows);
+            }
+            window.addEventListener('resize', updateScrollArrows);
+            window.addEventListener('scroll', handleScroll);
+        });
 
-            const bookmarkedTools = toolsData.filter(t => bookmarkedIds.includes(t.id) && matchesFilter(t, query));
-
-            const mostUsedTools = Object.keys(toolUsage)
-                .map(title => toolsData.find(t => t.title === title))
-                .filter(tool => tool && matchesFilter(tool, query))
-                .sort((a, b) => toolUsage[b.title] - toolUsage[a.title]);
-
-            let topTools = [];
-            let latestTools = [];
-
-            if (allFilteredTools.length <= 3) {
-                topTools = allFilteredTools;
-                latestTools = [];
-            } else {
-                const preferredTop = allFilteredTools.filter(t => t.top);
-                const others = allFilteredTools.filter(t => !t.top);
-                const combined = [...preferredTop, ...others];
+        // Sync Search Inputs
+        const searchInputs = document.querySelectorAll('.search-input-sync');
+        searchInputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value;
+                state.searchQuery = val;
                 
-                // Show at least 3 in top, or more if expanded
-                topTools = combined; 
-                const topIds = combined.slice(0, 3).map(t => t.id);
-                latestTools = allFilteredTools.filter(t => !topIds.includes(t.id));
-            }
+                // Update other inputs to match
+                searchInputs.forEach(otherInput => {
+                    if (otherInput !== e.target) {
+                        otherInput.value = val;
+                    }
+                });
+                
+                resetPagination();
+                renderApp();
+            });
+        });
 
-            const hasAny = bookmarkedTools.length > 0 || mostUsedTools.length > 0 || topTools.length > 0 || latestTools.length > 0;
-            document.getElementById('noResults').classList.toggle('hidden', hasAny);
-
-            renderSegment('bookmarksSection', 'bookmarksGrid', 'toggleBookmarks', bookmarkedTools, expandedState.bookmarks);
-            renderSegment('mostUsedSection', 'mostUsedGrid', 'toggleMostUsed', mostUsedTools, expandedState.mostUsed);
-            renderSegment('topToolsSection', 'topToolsGrid', 'toggleTopTools', topTools, expandedState.top);
-            renderSegment('latestToolsSection', 'latestToolsGrid', 'toggleLatestTools', latestTools, expandedState.latest);
-        }
-
-        function matchesFilter(tool, query) {
-            const matchesTag = !activeTag || tool.tag === activeTag;
-            const matchesQuery = !query || tool.title.toLowerCase().includes(query) || tool.description.toLowerCase().includes(query) || tool.tag.toLowerCase().includes(query);
-            return matchesTag && matchesQuery;
-        }
-
-        function renderSegment(sectionId, gridId, btnId, tools, isExpanded) {
-            const section = document.getElementById(sectionId);
-            const grid = document.getElementById(gridId);
-            const btn = document.getElementById(btnId);
+        // --- RENDER FUNCTIONS ---
+        function renderCategories() {
+            const allTools = getAllTools();
+            const cats = new Set(allTools.map(t => t.category));
+            const categories = ['All', ...Array.from(cats)];
             
-            if (tools.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
-
-            section.classList.remove('hidden');
-            const limit = isExpanded ? tools.length : 3;
-            grid.innerHTML = tools.slice(0, limit).map(t => createToolCard(t)).join('');
+            const container = document.getElementById('categoryPills');
+            container.innerHTML = categories.map(cat => `
+                <button class="category-pill ${state.selectedCategory === cat ? 'active' : ''}" data-cat="${cat}">
+                    ${cat}
+                </button>
+            `).join('');
             
-            // Fix: Button logic for Top Tools is now consistent
-            btn.parentElement.style.display = tools.length > 3 ? 'flex' : 'none';
-            btn.textContent = isExpanded ? "Show Less" : "Show More";
+            // Re-check scroll arrows after pills render
+            setTimeout(updateScrollArrows, 50);
         }
 
-        function toggleExpand(segment) {
-            expandedState[segment] = !expandedState[segment];
-            updateUI();
-        }
-
-        function handleSearch() {
-            updateSuggestions(searchInput.value.toLowerCase().trim());
-            updateUI();
-        }
-
-        function updateSuggestions(query) {
-            if (!query) return hideSuggestions();
-            const matches = [...new Set(toolsData.map(t => t.tag))].filter(tag => tag.toLowerCase().includes(query));
-            if (matches.length > 0) {
-                suggestionList.innerHTML = matches.map(tag => `
-                    <div onclick="applySuggestion('${tag}')" class="px-4 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer border-b border-gray-50 last:border-0">
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        <span class="text-sm text-gray-700 font-medium">${tag}</span>
-                    </div>
-                `).join('');
-                suggestionBox.classList.remove('hidden');
-            } else hideSuggestions();
-        }
-
-        function hideSuggestions() { suggestionBox.classList.add('hidden'); }
-        function applySuggestion(tag) { searchInput.value = ''; toggleTag(tag); hideSuggestions(); }
-
-        function renderTags() {
-            const allUniqueTags = [...new Set(toolsData.map(t => t.tag))].sort();
-            const historySet = new Set(tagHistory);
-            const displayTags = [...tagHistory, ...allUniqueTags.filter(t => !historySet.has(t))];
-            tagContainer.innerHTML = displayTags.map(tag => {
-                const isActive = activeTag === tag;
-                const style = isActive ? "bg-blue-600 border-blue-600 text-white shadow-md font-semibold" : "bg-white border-gray-100 text-gray-500 hover:border-gray-300 shadow-sm font-medium";
-                return `<button onclick="toggleTag('${tag}')" id="tag-${tag.replace(/\s+/g, '-')}" class="px-4 py-2 rounded-xl text-sm whitespace-nowrap border transition-all active:scale-95 ${style}">${tag}</button>`;
-            }).join('');
-        }
-
-        function toggleTag(tag) {
-            if (activeTag === tag) {
-                activeTag = null;
-                localStorage.removeItem('frenos_selected_tag');
-            } else {
-                activeTag = tag;
-                localStorage.setItem('frenos_selected_tag', tag);
-                tagHistory = [tag, ...tagHistory.filter(t => t !== tag)].slice(0, 10);
-                localStorage.setItem('frenos_tag_history', JSON.stringify(tagHistory));
-                setTimeout(() => {
-                    const el = document.getElementById(`tag-${tag.replace(/\s+/g, '-')}`);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center' });
-                }, 50);
-            }
-            renderTags();
-            updateUI();
-        }
-
-        function trackToolClick(title) {
-            toolUsage[title] = (toolUsage[title] || 0) + 1;
-            localStorage.setItem('frenos_tool_usage', JSON.stringify(toolUsage));
-            updateUI();
-        }
-
-        function toggleBookmark(e, id) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (bookmarkedIds.includes(id)) {
-                bookmarkedIds = bookmarkedIds.filter(bid => bid !== id);
-            } else {
-                bookmarkedIds.push(id);
-            }
-            localStorage.setItem('frenos_bookmarks', JSON.stringify(bookmarkedIds));
-            updateUI();
-        }
-
-        function createToolCard(tool) {
-            const isBookmarked = bookmarkedIds.includes(tool.id);
+        function generateCardHTML(tool) {
+            const isBookmarked = state.bookmarks.includes(tool.id);
+            const iconClass = isBookmarked ? 'bi-bookmark-check-fill' : 'bi-bookmark';
+            const btnClass = isBookmarked ? 'bookmarked text-primary' : '';
+            
             return `
-                <div class="tool-card bg-white p-5 md:p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col h-full relative">
-                    <button 
-                        onclick="toggleBookmark(event, ${tool.id})" 
-                        class="absolute top-4 right-4 text-gray-400 hover:text-blue-500 transition-colors p-1 z-10"
-                        title="Bookmark Tool"
-                    >
-                        <svg class="w-5 h-5 ${isBookmarked ? 'fill-blue-500 text-blue-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
-                        </svg>
-                    </button>
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold text-gray-800 leading-tight pr-10">${tool.title}</h3>
-                    </div>
-                    <p class="text-blue-500 font-semibold text-[10px] md:text-xs uppercase tracking-wider mb-2">${tool.short}</p>
-                    <p class="text-gray-500 text-sm mb-5 flex-grow leading-relaxed line-clamp-3">${tool.description}</p>
-                    <div class="flex items-center justify-between gap-2 mt-auto pt-4 border-t border-gray-50">
-                        <span class="px-2 py-0.5 bg-gray-50 text-gray-400 text-[10px] font-bold rounded uppercase border border-gray-100 truncate max-w-[110px]">${tool.tag}</span>
-                        <a href="${tool.url}" target="_blank" onclick="trackToolClick('${tool.title}')" class="px-4 py-2 bg-blue-600 text-white text-[11px] font-bold rounded-full hover:bg-blue-700 transition-all shadow-sm active:scale-95 uppercase tracking-wide">Open Tool</a>
+                <div class="col">
+                    <div class="tool-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h3 class="fs-5 fw-bold text-dark text-truncate mb-0 pe-2">${tool.name}</h3>
+                            <button class="bookmark-btn ${btnClass}" data-id="${tool.id}" title="${isBookmarked ? 'Remove Bookmark' : 'Add Bookmark'}">
+                                <i class="bi ${iconClass} fs-5"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <span class="tool-category-badge">${tool.category}</span>
+                            <p class="tool-desc">${tool.desc}</p>
+                        </div>
+                        <div class="mt-auto text-end pt-3 border-top">
+                            <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm rounded-pill fw-medium px-3 tool-link" data-id="${tool.id}">
+                                Open Tool <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             `;
         }
 
-        function resetFilters() {
-            searchInput.value = '';
-            activeTag = null;
-            localStorage.removeItem('frenos_selected_tag');
-            hideSuggestions();
-            renderTags();
-            updateUI();
+        function renderSegment(segmentKey, gridId, secId, moreId, data) {
+            const sec = document.getElementById(secId);
+            const grid = document.getElementById(gridId);
+            const moreBtn = document.getElementById(moreId);
+            
+            if (!data || data.length === 0) {
+                sec.classList.add('d-none');
+                return 0; // Return count
+            }
+            
+            sec.classList.remove('d-none');
+            
+            const visibleCount = state.visibleCounts[segmentKey];
+            const visibleData = data.slice(0, visibleCount);
+            const hasMore = visibleCount < data.length;
+            
+            grid.innerHTML = visibleData.map(tool => generateCardHTML(tool)).join('');
+            
+            if (hasMore) {
+                moreBtn.classList.remove('d-none');
+                moreBtn.querySelector('button').textContent = `Show more (${data.length - visibleCount} left)`;
+            } else {
+                moreBtn.classList.add('d-none');
+            }
+            return data.length;
         }
 
-        window.onload = init;
+        function renderApp() {
+            renderCategories();
+            
+            const all = getAllTools();
+            const filtered = filterTools(all);
+            
+            // 1. Bookmarked Data
+            const bookmarkedData = state.bookmarks
+                .map(id => filtered.find(t => t.id === id))
+                .filter(Boolean);
+                
+            // 2. Recently Used Data (excluding bookmarked)
+            const recentData = state.recentlyUsed
+                .filter(id => !state.bookmarks.includes(id))
+                .map(id => filtered.find(t => t.id === id))
+                .filter(Boolean);
+                
+            // 3. Top Tools Data
+            const topData = filtered.filter(t => t.top === true);
+            
+            // 4. Latest Tools Data
+            const latestData = [...filtered].sort((a, b) => getTimestamp(b.time) - getTimestamp(a.time));
+
+            // Render Segments
+            const bookmarkedCount = renderSegment('bookmarked', 'grid-bookmarked', 'sec-bookmarked', 'more-bookmarked', bookmarkedData);
+            renderSegment('recent', 'grid-recent', 'sec-recent', 'more-recent', recentData);
+            renderSegment('top', 'grid-top', 'sec-top', 'more-top', topData);
+            renderSegment('latest', 'grid-latest', 'sec-latest', 'more-latest', latestData);
+
+            // Handle Empty State
+            const emptyStateEl = document.getElementById('emptyState');
+            if (bookmarkedCount === 0 && state.searchQuery === '' && state.selectedCategory === 'All') {
+                emptyStateEl.classList.remove('d-none');
+            } else {
+                emptyStateEl.classList.add('d-none');
+            }
+        }
+
+        document.getElementById('addToolForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameEl = document.getElementById('customToolName');
+            const descEl = document.getElementById('customToolDesc');
+            const urlEl = document.getElementById('customToolUrl');
+            
+            const newTool = {
+                id: `c_${Date.now()}`,
+                name: nameEl.value,
+                url: urlEl.value,
+                category: 'Custom Tool',
+                top: false,
+                time: new Date().toLocaleDateString('en-US', { hour: 'numeric', minute: '2-digit', month: 'numeric', day: 'numeric', year: 'numeric' }).replace(',', ' -'),
+                desc: descEl.value || 'User added custom tool'
+            };
+            
+            const newCustomTools = [newTool, ...state.customTools];
+            saveState('customTools', newCustomTools);
+            
+            const newBookmarks = [newTool.id, ...state.bookmarks];
+            saveState('bookmarks', newBookmarks);
+            
+            // Hide modal and reset
+            bootstrap.Modal.getInstance(document.getElementById('addToolModal')).hide();
+            nameEl.value = '';
+            descEl.value = '';
+            urlEl.value = '';
+            
+            renderApp();
+        });
+
+        // Event Delegation for dynamic elements
+        document.addEventListener('click', (e) => {
+            // Category Click
+            const catPill = e.target.closest('.category-pill');
+            if (catPill) {
+                state.selectedCategory = catPill.getAttribute('data-cat');
+                resetPagination();
+                renderApp();
+                return;
+            }
+            
+            // Bookmark Toggle
+            const bookmarkBtn = e.target.closest('.bookmark-btn');
+            if (bookmarkBtn) {
+                const id = bookmarkBtn.getAttribute('data-id');
+                let newBookmarks;
+                if (state.bookmarks.includes(id)) {
+                    newBookmarks = state.bookmarks.filter(b => b !== id);
+                } else {
+                    newBookmarks = [id, ...state.bookmarks];
+                }
+                saveState('bookmarks', newBookmarks);
+                renderApp();
+                return;
+            }
+            
+            // Tool Link Click (Recently Used logic)
+            const toolLink = e.target.closest('.tool-link');
+            if (toolLink) {
+                const id = toolLink.getAttribute('data-id');
+                const newRecents = state.recentlyUsed.filter(r => r !== id);
+                saveState('recentlyUsed', [id, ...newRecents].slice(0, 20));
+                // Delay render slightly so link still opens
+                setTimeout(renderApp, 100);
+                return;
+            }
+            
+            // Show More Click
+            const moreBtn = e.target.closest('.show-more-btn');
+            if (moreBtn) {
+                const seg = moreBtn.getAttribute('data-segment');
+                state.visibleCounts[seg] += 9;
+                renderApp();
+            }
+        });
+
+        // Init
+        renderApp();
     </script>
 </body>
 </html>
