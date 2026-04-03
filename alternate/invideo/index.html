@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invideo Ai Alternative Ai Tools - fegopics.online</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef4fc 0%, #fdf6eb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        .fixed-top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e9ecef;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+        }
+
+        /* Floating Alert */
+        #bookmarkAlert {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            min-width: 320px;
+            background: #fff;
+            border-left: 4px solid #0d6efd;
+            box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15);
+            border-radius: 0.75rem;
+            display: none;
+            padding: 1rem 3rem 1rem 1.25rem;
+        }
+
+        .blog-header {
+            padding: 8rem 1rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .filter-section {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #e9ecef;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tool-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+        }
+
+        .price-text {
+            color: #0d6efd;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: #adb5bd;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .bookmark-btn.bookmarked {
+            color: #0d6efd;
+        }
+
+        .blog-content {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e9ecef;
+            line-height: 1.8;
+            color: #444;
+            margin-top: 4rem;
+        }
+
+        footer {
+            background-color: #212529;
+            color: #adb5bd;
+            padding: 4rem 0 2rem 0;
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Message -->
+    <div id="bookmarkAlert">
+        <span id="alertMessage">Tool is saved for instant use.</span>
+        <a href="../../index.html" class="fw-bold text-decoration-none ms-1">See here.</a>
+        <button type="button" class="btn-close position-absolute end-0 top-50 translate-middle-y me-3"
+            style="font-size: 0.8rem;" onclick="closeAlert()"></button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-top-nav py-3">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+                <img src="https://zindvera.github.io/fegopics/media/fegopics-logo.png" alt="Logo" style="height: 35px;">
+                <span class="fw-bold fs-5 d-none d-md-block">fegopics</span>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+                <a href="../../index.html" class="text-dark text-decoration-none fw-medium">Home</a>
+                <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                    data-bs-target="#addToolModal">Add Tool</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="blog-header container">
+        <h1 class="display-5 fw-bolder text-dark mb-2">Invideo Ai Alternative <span class="text-primary">Ai Tools</span>
+        </h1>
+        <p class="text-muted fs-6 mb-4 mx-auto" style="max-width: 600px;">
+            Professional-grade video generators optimized for high-retention content and budget-friendly workflows.
+        </p>
+    </header>
+
+    <main class="container mb-5">
+        <!-- Filter Selector -->
+        <div class="filter-section shadow-sm">
+            <span class="fw-bold"><i class="bi bi-funnel text-primary me-2"></i>Filter Tools</span>
+            <select class="form-select w-auto rounded-pill border-0 bg-light fw-medium" id="mainFilter">
+                <option value="low">Price: Lowest to Highest</option>
+                <option value="top">Top Tools</option>
+                <option value="latest">Latest Tools</option>
+            </select>
+        </div>
+
+        <!-- List of Alternatives -->
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="toolList">
+            <!-- Tool 1 -->
+            <div class="col tool-item" data-price="0" data-top="true" data-time="2026-04-01">
+                <div class="tool-card" data-id="alt_canva" data-name="Canva Video" data-url="https://canva.com"
+                    data-category="Design Tool"
+                    data-desc="Intuitive drag-and-drop editor with a massive library of free stock assets.">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price-text">Free To Use</span>
+                        <button class="bookmark-btn" data-id="alt_canva"><i class="bi bi-bookmark fs-5"></i></button>
+                    </div>
+                    <h3 class="h5 fw-bold">Canva Video</h3>
+                    <p class="small text-muted mb-4">Intuitive drag-and-drop editor with a massive library of free stock
+                        assets.</p>
+                    <div class="mt-auto"><a href="https://canva.com" target="_blank"
+                            class="btn btn-outline-primary w-100 rounded-pill tool-link" data-id="alt_canva">Open
+                            Tool</a></div>
+                </div>
+            </div>
+            <!-- Tool 2 -->
+            <div class="col tool-item" data-price="9.99" data-top="false" data-time="2026-03-25">
+                <div class="tool-card" data-id="alt_flex" data-name="FlexClip" data-url="https://flexclip.com"
+                    data-category="AI Video Generator"
+                    data-desc="Cloud-based AI script generator and storyboard tool for quick social media ads.">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price-text">Starting from $9.99</span>
+                        <button class="bookmark-btn" data-id="alt_flex"><i class="bi bi-bookmark fs-5"></i></button>
+                    </div>
+                    <h3 class="h5 fw-bold">FlexClip</h3>
+                    <p class="small text-muted mb-4">Cloud-based AI script generator and storyboard tool for quick
+                        social media ads.</p>
+                    <div class="mt-auto"><a href="https://flexclip.com" target="_blank"
+                            class="btn btn-outline-primary w-100 rounded-pill tool-link" data-id="alt_flex">Open
+                            Tool</a></div>
+                </div>
+            </div>
+            <!-- Tool 3 -->
+            <div class="col tool-item" data-price="19" data-top="true" data-time="2026-03-10">
+                <div class="tool-card" data-id="alt_pictory" data-name="Pictory AI" data-url="https://pictory.ai"
+                    data-category="AI Video Generator"
+                    data-desc="Automatically extracts 'golden nuggets' from long videos to create viral shorts.">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price-text">Starting from $19.00</span>
+                        <button class="bookmark-btn" data-id="alt_pictory"><i class="bi bi-bookmark fs-5"></i></button>
+                    </div>
+                    <h3 class="h5 fw-bold">Pictory AI</h3>
+                    <p class="small text-muted mb-4">Automatically extracts 'golden nuggets' from long videos to create
+                        viral shorts.</p>
+                    <div class="mt-auto"><a href="https://pictory.ai" target="_blank"
+                            class="btn btn-outline-primary w-100 rounded-pill tool-link" data-id="alt_pictory">Open
+                            Tool</a></div>
+                </div>
+            </div>
+            <!-- Tool 4 (Synthesia - Native Homepage Mock ID) -->
+            <div class="col tool-item" data-price="29" data-top="true" data-time="2026-03-05">
+                <div class="tool-card" data-id="t10" data-name="Synthesia" data-url="https://synthesia.io"
+                    data-category="AI Video Generator"
+                    data-desc="Create professional videos instantly with realistic AI avatars and voiceovers.">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price-text">Starting from $29.00</span>
+                        <button class="bookmark-btn" data-id="t10"><i class="bi bi-bookmark fs-5"></i></button>
+                    </div>
+                    <h3 class="h5 fw-bold">Synthesia</h3>
+                    <p class="small text-muted mb-4">Create professional videos instantly with realistic AI avatars and
+                        voiceovers.</p>
+                    <div class="mt-auto"><a href="https://synthesia.io" target="_blank"
+                            class="btn btn-outline-primary w-100 rounded-pill tool-link" data-id="t10">Open Tool</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Content Section -->
+        <article class="blog-content shadow-sm">
+            <h2 class="display-6 fw-bold mb-4">Why Search for Alternatives?</h2>
+            <p>Invideo AI remains a leader, but the evolution of 2026 demands more specialized outputs. Whether you need
+                hyper-realistic AI avatars, native 3D camera controls, or a zero-cost entry point, the tools listed
+                above offer distinct competitive advantages.</p>
+            <h3 class="h4 mt-4 fw-bold">The Verdict</h3>
+            <p>For beginners on a $0 budget, <strong>Canva</strong> is the best choice. For specialized AI avatars,
+                <strong>HeyGen</strong> is the gold standard. Use the bookmark icon on any card to save it for instant
+                access on your fegopics dashboard.</p>
+        </article>
+    </main>
+
+    <!-- Add Custom Tool Modal -->
+    <div class="modal fade" id="addToolModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius: 1rem;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Add Custom Tool</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-3 pb-4">
+                    <form id="addToolForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Tool Name</label>
+                            <input type="text" id="customToolName" class="form-control"
+                                placeholder="e.g. My Secret AI Tool" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Description</label>
+                            <textarea id="customToolDesc" class="form-control" rows="2"
+                                placeholder="Brief description..." required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-medium">Tool URL</label>
+                            <input type="url" id="customToolUrl" class="form-control" placeholder="https://..."
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-medium py-2 rounded-3">Save to
+                            Bookmarks</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2026 fegopics.online — Bookmark Your Productivity.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- STORAGE CONFIGURATION (Matches Homepage) ---
+        const STORAGE_KEYS = {
+            bookmarks: 'tb_bookmarks',
+            customTools: 'tb_custom_tools',    // Exact match for index.html
+            recentlyUsed: 'tb_recently_used', // Exact match for index.html
+            alertSeen: 'tb_alert_seen'
+        };
+
+        // --- STATE MANAGEMENT ---
+        function loadState() {
+            return {
+                bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || '[]'),
+                customTools: JSON.parse(localStorage.getItem(STORAGE_KEYS.customTools) || '[]'),
+                recentlyUsed: JSON.parse(localStorage.getItem(STORAGE_KEYS.recentlyUsed) || '[]'),
+                alertSeen: localStorage.getItem(STORAGE_KEYS.alertSeen) === 'true'
+            };
+        }
+
+        let state = loadState();
+
+        function saveState(key, value) {
+            state[key] = value;
+            localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value));
+        }
+
+        // Matches the timestamp format used in index.html
+        function getHomepageTime() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            const date = now.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' });
+            return `${time} - ${date}`;
+        }
+
+        // Sync state if the user changes bookmarks in another tab
+        window.addEventListener('storage', () => {
+            state = loadState();
+            updateBookmarkUI();
+        });
+
+        function closeAlert() {
+            document.getElementById('bookmarkAlert').style.display = 'none';
+        }
+
+        // --- UI UPDATES ---
+        function updateBookmarkUI() {
+            document.querySelectorAll('.bookmark-btn').forEach(btn => {
+                const id = btn.getAttribute('data-id');
+                const isBookmarked = state.bookmarks.includes(id);
+                btn.classList.toggle('bookmarked', isBookmarked);
+                btn.innerHTML = `<i class="bi bi-bookmark${isBookmarked ? '-check-fill' : ''} fs-5"></i>`;
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        document.addEventListener('click', (e) => {
+            // 1. Handle Bookmark Button Clicks
+            const btn = e.target.closest('.bookmark-btn');
+            if (btn) {
+                const id = btn.getAttribute('data-id');
+                const card = btn.closest('.tool-card');
+                const name = card.getAttribute('data-name');
+
+                // Identify if this is one of the hardcoded tools from index.html (t1-t22)
+                const isNativeMock = /^t[1-9]$|^t1[0-9]$|^t2[0-2]$/.test(id);
+
+                // If it's a new alternative tool, we must save the FULL object to customTools
+                // so index.html knows how to render it.
+                if (!isNativeMock && !state.customTools.some(t => t.id === id)) {
+                    const toolObj = {
+                        id: id,
+                        name: name,
+                        url: card.getAttribute('data-url'),
+                        category: card.getAttribute('data-category'),
+                        desc: card.getAttribute('data-desc'),
+                        time: getHomepageTime(),
+                        top: card.closest('.tool-item').getAttribute('data-top') === 'true'
+                    };
+                    const newCustomList = [toolObj, ...state.customTools];
+                    saveState('customTools', newCustomList);
+                }
+
+                // Toggle the ID in the bookmarks list
+                const alreadyBookmarked = state.bookmarks.includes(id);
+                const newBookmarks = alreadyBookmarked
+                    ? state.bookmarks.filter(b => b !== id)
+                    : [id, ...state.bookmarks];
+
+                saveState('bookmarks', newBookmarks);
+                updateBookmarkUI();
+
+                // Show "Saved" alert if it's the first time
+                if (!alreadyBookmarked && !state.alertSeen) {
+                    const alertDiv = document.getElementById('bookmarkAlert');
+                    document.getElementById('alertMessage').innerText = `${name} is saved for instant use.`;
+                    alertDiv.style.display = 'block';
+                    localStorage.setItem(STORAGE_KEYS.alertSeen, 'true');
+                    state.alertSeen = true;
+                    setTimeout(() => { alertDiv.style.display = 'none'; }, 8000);
+                }
+            }
+
+            // 2. Handle Tool Link Clicks (Recently Used Logic)
+            const toolLink = e.target.closest('.tool-link');
+            if (toolLink) {
+                const id = toolLink.getAttribute('data-id');
+                const newRecents = state.recentlyUsed.filter(r => r !== id);
+                saveState('recentlyUsed', [id, ...newRecents].slice(0, 20));
+            }
+        });
+
+        // Handle "Add Custom Tool" Modal Form
+        document.getElementById('addToolForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newId = `c_${Date.now()}`;
+            const newTool = {
+                id: newId,
+                name: document.getElementById('customToolName').value,
+                url: document.getElementById('customToolUrl').value,
+                desc: document.getElementById('customToolDesc').value,
+                category: 'Custom Tool',
+                time: getHomepageTime(),
+                top: false
+            };
+
+            // Save to custom tools list AND bookmark it
+            saveState('customTools', [newTool, ...state.customTools]);
+            saveState('bookmarks', [newId, ...state.bookmarks]);
+
+            // Close modal and reset UI
+            bootstrap.Modal.getInstance(document.getElementById('addToolModal')).hide();
+            e.target.reset();
+            updateBookmarkUI();
+        });
+
+        // Handle Sorting/Filtering
+        document.getElementById('mainFilter').addEventListener('change', (e) => {
+            const items = Array.from(document.querySelectorAll('.tool-item'));
+            const filterType = e.target.value;
+
+            items.sort((a, b) => {
+                if (filterType === 'low') {
+                    return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                } else if (filterType === 'top') {
+                    const topA = a.getAttribute('data-top') === 'true' ? 1 : 0;
+                    const topB = b.getAttribute('data-top') === 'true' ? 1 : 0;
+                    return topB - topA;
+                } else if (filterType === 'latest') {
+                    return new Date(b.getAttribute('data-time')) - new Date(a.getAttribute('data-time'));
+                }
+                return 0;
+            });
+
+            const list = document.getElementById('toolList');
+            list.innerHTML = '';
+            items.forEach(i => list.appendChild(i));
+        });
+
+        // Initial UI load
+        updateBookmarkUI();
+    </script>
+
+</body>
+
+</html>
